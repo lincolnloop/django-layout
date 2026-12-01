@@ -271,6 +271,5 @@ sentry_sdk.init(
     dsn=config.SENTRY_DSN,
     integrations=[DjangoIntegration()],
     environment=config.ENVIRONMENT,
-    send_default_pii=True,
     traces_sampler=_sentry_traces_sampler,
 )
