@@ -50,13 +50,11 @@ jobs:
 
           PATTERN="<!-- [a-zA-Z]*-branch=$BRANCH -->"
 
-          # yamllint disable-line rule:line-length
           if echo "$BODY" | grep -q "\- \[ \] $PATTERN"; then
             NEW_BODY=$(echo "$BODY" | sed -E \
               "s|- \[ \] ($PATTERN)|- [x] \1|")
             gh issue edit "$ISSUE_NUM" --body "$NEW_BODY"
             echo "Checked lockfile maintenance checkbox"
-          # yamllint disable-line rule:line-length
           elif echo "$BODY" | grep -q "\- \[x\] $PATTERN"; then
             echo "Checkbox already checked"
           else
@@ -64,6 +62,5 @@ jobs:
             exit 0
           fi
 
-          # yamllint disable-line rule:line-length
           gh api repos/${{ github.repository }}/dispatches \
             -f event_type=renovate
