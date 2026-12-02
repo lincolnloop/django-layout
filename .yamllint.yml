@@ -5,3 +5,4 @@ rules:
     min-spaces-from-content: 1
   line-length:
     max: 88
+    allow-non-breakable-inline-mappings: true
