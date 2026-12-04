@@ -289,7 +289,7 @@ requires-dist = [
     { name = "dj-database-url", specifier = "==3.1.2" },
     { name = "django", specifier = "==6.1.3" },
     { name = "django-alive", specifier = "==2.0.0" },
-    { name = "goodconf", extras = ["yaml"], specifier = "==7.1.0" },
+    { name = "goodconf", extras = ["yaml"], specifier = "==8.0.0" },
     { name = "gunicorn", specifier = "==27.0.1" },
     { name = "psycopg", specifier = "==3.3.9" },
     { name = "python-json-logger", specifier = "==4.2.0" },
@@ -301,7 +301,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 cog = [
     { name = "cogapp", specifier = "==3.6.1" },
-    { name = "goodconf", extras = ["yaml"], specifier = "==7.1.0" },
+    { name = "goodconf", extras = ["yaml"], specifier = "==8.0.0" },
 ]
 dev = [
     { name = "django-coverage-plugin", specifier = "==3.2.2" },
@@ -357,15 +357,16 @@ wheels = [
 
 [[package]]
 name = "goodconf"
-version = "7.1.0"
+version = "8.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
     { name = "pydantic-settings" },
+    { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/36/4c/44d167ec9de9b5d256ebb3ef0a3a5d4b69e366cc96835bdc5de006545019/goodconf-7.1.0.tar.gz", hash = "sha256:b000fdd93e931257648523bc2c15a32406c54223936b2fccca767cb9a94b13f9", size = 67400, upload-time = "2026-06-17T17:07:50.618Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b9/ba/4bb132a9a015345d7bef197b680406c29c0ab734fe96d8ead5767e4d9528/goodconf-8.0.0.tar.gz", hash = "sha256:fc70d26e40f6250ed593bcbc507575dda6e2b1122c1c6cc80209d09790dd2898", size = 72464, upload-time = "2026-11-26T14:54:16.826Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/51/c9/7a4ad029d73f70293ed369b367bd91337d6f898e0c3a88c9607838afeb4a/goodconf-7.1.0-py3-none-any.whl", hash = "sha256:cf622f9501ef90f90de231e8804a1436123fb2098cd4bc5805aab8c038fca9ea", size = 11683, upload-time = "2026-06-17T17:07:49.546Z" },
+    { url = "https://files.pythonhosted.org/packages/38/1d/173c4c68a1f43e392e2facd10bae42af1fac651ca974aacb71074d88c56c/goodconf-8.0.0-py3-none-any.whl", hash = "sha256:c35e1265b0b5dfcd1e36b4bb884c175036ad96777995db8955cda2d7122bac12", size = 10987, upload-time = "2026-11-26T14:54:15.492Z" },
 ]
 
 [package.optional-dependencies]
