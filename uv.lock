@@ -289,7 +289,7 @@ requires-dist = [
     { name = "dj-database-url", specifier = "==3.1.2" },
     { name = "django", specifier = "==6.1.4" },
     { name = "django-alive", specifier = "==2.0.0" },
-    { name = "goodconf", extras = ["yaml"], specifier = "==8.0.0" },
+    { name = "goodconf", extras = ["yaml"], specifier = "==8.1.0" },
     { name = "gunicorn", specifier = "==27.0.1" },
     { name = "psycopg", specifier = "==3.3.9" },
     { name = "python-json-logger", specifier = "==4.2.0" },
@@ -301,7 +301,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 cog = [
     { name = "cogapp", specifier = "==3.6.1" },
-    { name = "goodconf", extras = ["yaml"], specifier = "==8.0.0" },
+    { name = "goodconf", extras = ["yaml"], specifier = "==8.1.0" },
 ]
 dev = [
     { name = "django-coverage-plugin", specifier = "==3.2.2" },
@@ -357,16 +357,16 @@ wheels = [
 
 [[package]]
 name = "goodconf"
-version = "8.0.0"
+version = "8.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b9/ba/4bb132a9a015345d7bef197b680406c29c0ab734fe96d8ead5767e4d9528/goodconf-8.0.0.tar.gz", hash = "sha256:fc70d26e40f6250ed593bcbc507575dda6e2b1122c1c6cc80209d09790dd2898", size = 72464, upload-time = "2026-11-26T14:54:16.826Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/13/75/cf4e07c405b60d8c2c4b5f323f49630af9619c071795cfcd5b71ca5057b9/goodconf-8.1.0.tar.gz", hash = "sha256:a75ddfacc2e5c8171dc07d082e79378df3da46089d09d954f5bc7d7a1b720b75", size = 83048, upload-time = "2026-12-02T22:47:32.78Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/38/1d/173c4c68a1f43e392e2facd10bae42af1fac651ca974aacb71074d88c56c/goodconf-8.0.0-py3-none-any.whl", hash = "sha256:c35e1265b0b5dfcd1e36b4bb884c175036ad96777995db8955cda2d7122bac12", size = 10987, upload-time = "2026-11-26T14:54:15.492Z" },
+    { url = "https://files.pythonhosted.org/packages/5f/78/7c45bc3da0167a509fb39e283434e18c43c10ed4a826cfe74e5314c4fb6a/goodconf-8.1.0-py3-none-any.whl", hash = "sha256:9d5f1a33858c45e6d13c56a5abc9ca7a481b217b076fd06793476b6c1cb33176", size = 13245, upload-time = "2026-12-02T22:47:31.685Z" },
 ]
 
 [package.optional-dependencies]
