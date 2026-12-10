@@ -3,7 +3,7 @@ import os
 import typing as t
 from pathlib import Path
 
-from goodconf import Field, GoodConf
+from goodconf import Field, GoodConf, GoodConfConfigDict
 
 PROJECT_DIR = Path(__file__).parents[1].resolve()
 
@@ -59,7 +59,7 @@ class Config(GoodConf):
         description="Enable to measure template coverage",
     )
 
-    model_config = {"default_files": ["{{ project_name }}.yml"]}
+    model_config = GoodConfConfigDict(default_files=["{{ project_name }}.yml"])
 
 
 config = Config()
