@@ -48,6 +48,9 @@ jobs:
       - name: Self-hosted Renovate
         uses: renovatebot/github-action@v48.0.1
         env:
+          # Anonymous Docker Hub tag listing 403s on page 11, which drops all
+          # release timestamps: https://github.com/renovatebot/renovate/issues/46925
+          RENOVATE_DOCKER_MAX_PAGES: "10"
           LOG_LEVEL: debug
           RENOVATE_TOKEN: ${{ steps.get_token.outputs.token }}
           RENOVATE_REPOSITORIES: '["${{ github.repository }}"]'
