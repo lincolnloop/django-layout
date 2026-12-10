@@ -1,7 +1,7 @@
 ARG PROJECT_NAME="{{ project_name }}"
 
 # STAGE 1: BUILD NODE
-FROM node:26.5-alpine@sha256:233761595746769ebfdb6090f44fc7cdf818ae0ce62d2b37e0367723b9823e36 AS build-node
+FROM node:26.13-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build-node
 ARG PROJECT_NAME
 
 WORKDIR /app
