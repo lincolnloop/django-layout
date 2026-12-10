@@ -11,14 +11,10 @@
   "osvVulnerabilityAlerts": true,
   "packageRules": [
     {
-      "description": "uv has no release timestamps; skip cooloff.",
-      "matchPackageNames": ["ghcr.io/astral-sh/**"],
-      "minimumReleaseAge": "0"
-    },
-    {
-      "description": "Bump uv with Python.",
+      "description": "Docker image and requires-python must match (UV_PYTHON_PREFERENCE=only-system); wait until both are due.",
       "groupName": "python runtime",
-      "matchPackageNames": ["python", "ghcr.io/astral-sh/uv"]
+      "matchPackageNames": ["python"],
+      "minimumGroupSize": 2
     },
     {
       "groupName": "django",

@@ -32,7 +32,7 @@ dependencies = [
   "wsgi-basic-auth==1.1.0",
 ]
 name = "django-layout"
-requires-python = "==3.15.2"
+requires-python = "==3.15.1"
 version = "4.0"
 
 [tool.coverage.report]
@@ -88,7 +88,6 @@ TEMPLATE_DEBUG = 1
 
 [tool.ruff]
 extend-exclude = ["migrations"]
-target-version = "py314"
 
 [tool.ruff.lint]
 ignore = [
