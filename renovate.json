@@ -17,7 +17,7 @@
     },
     {
       "groupName": "django",
-      "matchPackageNames": ["django", "django-stubs"]
+      "matchPackageNames": ["django", "django-stubs", "django-stubs-ext"]
     },
     {
       "groupName": "requests",

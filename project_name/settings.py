@@ -16,11 +16,15 @@ import typing as t
 from pathlib import Path
 
 import dj_database_url
+import django_stubs_ext
 import sentry_sdk
 from django.utils.csp import CSP
 from sentry_sdk.integrations.django import DjangoIntegration
 
 from .config import config
+
+# Lets Django classes take type parameters at runtime, e.g. ModelAdmin[User].
+django_stubs_ext.monkeypatch()
 
 config.load()
 
