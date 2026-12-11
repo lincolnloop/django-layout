@@ -11,10 +11,9 @@
   "osvVulnerabilityAlerts": true,
   "packageRules": [
     {
-      "description": "Docker image and requires-python must match (UV_PYTHON_PREFERENCE=only-system); wait until both are due.",
-      "groupName": "python runtime",
-      "matchPackageNames": ["python"],
-      "minimumGroupSize": 2
+      "description": "uv must know a Python release before requires-python bumps to it; keep uv ahead.",
+      "matchPackageNames": ["astral/uv"],
+      "minimumReleaseAge": "1 day"
     },
     {
       "groupName": "django",
