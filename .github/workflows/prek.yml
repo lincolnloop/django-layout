@@ -22,10 +22,10 @@ jobs:
     env:
       PROJECT_NAME: project_name
     steps:
-      - uses: astral-sh/setup-uv@v10.4.2
       - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ env.GIT_REF }}
+      - uses: astral-sh/setup-uv@v10.4.2
       - uses: j178/prek-action@v3.1.2
 
   # Run prek on generated project to ensure validity.
