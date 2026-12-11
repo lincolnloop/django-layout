@@ -78,8 +78,7 @@ addopts = [
   "--strict-markers",
 ]
 markers = [
-  "gunicorn: Runs a Gunicorn server; needs collected static (production image)",
-  "server_env(env_dict): Pass environment variables to server fixture",
+  "gunicorn(env=None): Runs against a Gunicorn server, with optional extra env; needs collected static (production image)",
 ]
 
 [tool.pytest_env]

@@ -33,16 +33,15 @@ def server(
 
     Returns the base URL of the server.
 
-    Use the `server_env` marker at module level to pass additional environment
-    variables:
-        pytestmark = pytest.mark.server_env({"BASIC_AUTH_CREDENTIALS": "user:pass"})
+    Pass additional environment variables through the `gunicorn` marker:
+        pytestmark = pytest.mark.gunicorn(env={"BASIC_AUTH_CREDENTIALS": "user:pass"})
     """
     host = "127.0.0.1"
     port = 8100 + (0 if worker_id == "master" else int(worker_id.replace("gw", "")))
     env = os.environ.copy()
 
-    for marker in request.node.iter_markers("server_env"):
-        env.update(marker.args[0])
+    for marker in request.node.iter_markers("gunicorn"):
+        env.update(marker.kwargs.get("env", {}))
 
     proc = subprocess.Popen(  # noqa: S603
         [
