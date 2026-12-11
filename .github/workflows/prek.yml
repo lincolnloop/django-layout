@@ -1,5 +1,5 @@
 ---
-name: pre-commit
+name: prek
 
 env:
   GIT_REF: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -16,19 +16,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Run pre-commit on repo source.
+  # Run prek on repo source.
   pre-commit-source:
     runs-on: ubuntu-latest
     env:
       PROJECT_NAME: project_name
     steps:
-      - uses: astral-sh/setup-uv@v10.4.2
       - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ env.GIT_REF }}
-      - uses: pre-commit/action@v3.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: j178/prek-action@v3.1.2
 
-  # Run pre-commit on generated project to ensure validity.
+  # Run prek on generated project to ensure validity.
   pre-commit-build:
     runs-on: ubuntu-latest
     steps:
@@ -50,4 +50,4 @@ jobs:
       - name: Init a git repo & add files
         run: git init && git add .
 
-      - uses: pre-commit/action@v3.0.1
+      - uses: j178/prek-action@v3.1.2

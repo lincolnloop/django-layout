@@ -5,7 +5,7 @@ import re
 # Native in Django 6.2; drop this patch on upgrade.
 # https://forum.djangoproject.com/t/allow-newlines-inside-tags/36040/37
 # https://github.com/django/django/pull/21982
-# Django is absent when the cog pre-commit hook imports project_name.config.
+# Django is absent when the cog hook imports project_name.config.
 with contextlib.suppress(ModuleNotFoundError):
     from django.template import base
 

@@ -1,6 +1,6 @@
 // Plugins are resolved via require.resolve so prettier finds them in
-// pre-commit's isolated node env (which sets NODE_PATH). A plain plugin-name
-// array fails under pre-commit because prettier v3 loads plugins with ESM
+// prek's isolated node env (which sets NODE_PATH). A plain plugin-name
+// array fails under prek because prettier v3 loads plugins with ESM
 // import(), which ignores NODE_PATH and only walks node_modules from cwd.
 module.exports = {
   plugins: [

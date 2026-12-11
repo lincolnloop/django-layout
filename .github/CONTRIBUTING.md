@@ -52,13 +52,13 @@ Django can resolve these placeholders at runtime.
 
 6. Open http://localhost:8000 in your browser.
 
-## Pre-commit Hooks
+## Git Hooks
 
-This project uses pre-commit for linting and formatting. Hooks run automatically on
-commit, or manually with:
+This project uses prek for linting and formatting. Hooks run automatically on commit, or
+manually with:
 
 ```bash
-uv run pre-commit run --all-files
+prek run --all-files
 ```
 
 ## Testing the Template
