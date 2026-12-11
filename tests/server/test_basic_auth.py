@@ -3,7 +3,10 @@ import base64
 import pytest
 import requests
 
-pytestmark = pytest.mark.server_env({"BASIC_AUTH_CREDENTIALS": "george:vandelay"})
+pytestmark = [
+    pytest.mark.gunicorn,
+    pytest.mark.server_env({"BASIC_AUTH_CREDENTIALS": "george:vandelay"}),
+]
 
 
 def test_returns_401_without_credentials(server: str) -> None:

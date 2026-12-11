@@ -9,23 +9,25 @@ services:
       - .data/db_dumps:/db_dumps
 
   app:
-    <<: &COMMON
-      build:
-        args:
-          - PROJECT_NAME
-        context: .
-        dockerfile: docker/app/Dockerfile
-        target: build-python
-      environment:
-        - DEBUG=${DEBUG:-1}
-        - DJANGO_ENV=${DJANGO_ENV:-development}
-        - DATABASE_URL=postgres://postgres:postgres@db:5432/postgres
-        - SECRET_KEY=not-secret
-        - TEMPLATE_DEBUG=${TEMPLATE_DEBUG:-1}
-      restart: on-failure
-      depends_on:
-        - db
-        - tailwind
+    build: &build
+      args:
+        - PROJECT_NAME
+      context: .
+      dockerfile: docker/app/Dockerfile
+      target: build-python
+    environment:
+      <<: &environment
+        DEBUG: ${DEBUG:-1}
+        DJANGO_ENV: ${DJANGO_ENV:-development}
+        DATABASE_URL: postgres://postgres:postgres@db:5432/postgres
+        SECRET_KEY: not-secret
+        TEMPLATE_DEBUG: ${TEMPLATE_DEBUG:-1}
+      # Gunicorn tests need collected static; they run in the prod service.
+      PYTEST_ADDOPTS: -m "not gunicorn"
+    restart: on-failure
+    depends_on:
+      - db
+      - tailwind
     command: python manage.py runserver 0.0.0.0:8000
     ports:
       - ${PORT:-8000}:8000
@@ -41,13 +43,28 @@ services:
         - PROJECT_NAME
       context: .
       dockerfile: docker/app/Dockerfile
-      target: build-node
+      target: node-deps
     command: npm run tailwind-watch
     tty: true
     stop_grace_period: 0s
     volumes:
       - ./:/app
       - /app/node_modules # node_modules is not shared with the host
+
+  # Production image (Gunicorn, collected static) for `make test` and
+  # `make prodserver`.
+  prod:
+    profiles: [prod]
+    build:
+      <<: *build
+      target: production
+    environment:
+      <<: *environment
+      DEBUG: 0
+    depends_on:
+      - db
+    ports:
+      - ${PORT:-8000}:8000
 
 volumes:
   client:

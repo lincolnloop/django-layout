@@ -1,7 +1,10 @@
 import pytest
 import requests
 
-pytestmark = pytest.mark.server_env({"DJANGO_ENV": "production"})
+pytestmark = [
+    pytest.mark.gunicorn,
+    pytest.mark.server_env({"DJANGO_ENV": "production"}),
+]
 
 
 def test_redirects_to_https_without_proxy_header(server: str) -> None:
