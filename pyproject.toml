@@ -119,4 +119,5 @@ all = "error"
 [tool.uv]
 add-bounds = "exact"
 exclude-newer = "7 days"
-exclude-newer-package = { django-stubs = false, ty = false }
+# Remove on or after 2026-12-15, once both are past the 7-day window.
+exclude-newer-package = { django-stubs = "2026-12-06T00:00:00Z", ty = "2026-12-08T00:00:00Z" }
