@@ -3,7 +3,8 @@ name: test
 
 env:
   GIT_REF: ${{ github.event.pull_request.head.sha || github.sha }}
-  RUN: docker compose run --rm --no-deps
+  # Production image; the reports dir is its only mount.
+  RUN: docker compose run --rm --no-deps -v ./reports:/app/reports
 
 "on":
   push:
@@ -52,11 +53,13 @@ jobs:
       # filename with a random suffix so it can be combined with other runs.
       - name: Run tests
         run: >-
-          ${RUN} -e COVERAGE_FILE=.coverage.$RANDOM app
-          pytest --cov --cov-report= --junitxml=junit.xml
+          ${RUN} -e COVERAGE_FILE=reports/.coverage.$RANDOM prod
+          pytest --cov --cov-report= --junitxml=reports/junit.xml
 
       - name: Check missing migrations
-        run: ${RUN} app coverage run -m manage makemigrations --check
+        run: >-
+          ${RUN} -e COVERAGE_FILE=reports/.coverage.$RANDOM prod
+          coverage run -m manage makemigrations --check
 
       - name: Start dev server
         run: docker compose up -d
@@ -69,7 +72,9 @@ jobs:
         run: curl -I --retry 10 --retry-all-errors --fail localhost:8000/
 
       - name: Generate coverage report
-        run: ${RUN} app bash -c "coverage combine && coverage xml"
+        run: >-
+          ${RUN} prod bash -c
+          "coverage combine reports/ && coverage xml -o reports/coverage.xml"
 
       - name: Upload coverage reports to Codecov
         # Publish coverage on success, fail, but not cancel.

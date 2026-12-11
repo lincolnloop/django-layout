@@ -17,13 +17,21 @@ init:  ## Initialize the project
 run:  ## Run the project
 	docker compose up
 
+.PHONY: prodserver
+prodserver:  ## Run the production image (Gunicorn)
+	docker compose up --build prod
+
 .PHONY: upgrade-requirements
 upgrade-requirements:  ## Upgrade all dependencies in uv.lock
 	uv lock --upgrade
 
 .PHONY: test
-test:  ## Run tests
+test:  ## Run tests, except Gunicorn tests
 	docker compose run --rm app pytest
+
+.PHONY: test-all
+test-all:  ## Run all tests in the production image
+	docker compose run --rm --build prod pytest
 
 .PHONY: help
 help:

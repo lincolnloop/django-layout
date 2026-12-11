@@ -1,9 +1,12 @@
 import typing as t
 
+import pytest
 import requests
 
 if t.TYPE_CHECKING:
     from django.conf import LazySettings
+
+pytestmark = pytest.mark.gunicorn
 
 
 def test_admin_login_page(

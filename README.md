@@ -264,8 +264,10 @@ cog.out(
 Available make commands:
 
 init                      Initialize the project
+prodserver                Run the production image (Gunicorn)
 run                       Run the project
-test                      Run tests
+test-all                  Run all tests in the production image
+test                      Run tests, except Gunicorn tests
 upgrade-requirements      Upgrade all dependencies in uv.lock
 ```
 <!-- [[[end]]] -->
