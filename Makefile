@@ -26,7 +26,11 @@ upgrade-requirements:  ## Upgrade all dependencies in uv.lock
 	uv lock --upgrade
 
 .PHONY: test
-test:  ## Run tests in the production image
+test:  ## Run tests, except Gunicorn tests
+	docker compose run --rm app pytest
+
+.PHONY: test-all
+test-all:  ## Run all tests in the production image
 	docker compose run --rm --build prod pytest
 
 .PHONY: help

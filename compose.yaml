@@ -51,7 +51,7 @@ services:
       - ./:/app
       - /app/node_modules # node_modules is not shared with the host
 
-  # Production image (Gunicorn, collected static) for `make test` and
+  # Production image (Gunicorn, collected static) for `make test-all` and
   # `make prodserver`.
   prod:
     profiles: [prod]
