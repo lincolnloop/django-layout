@@ -5,8 +5,6 @@ cog = [
 ]
 dev = [
   "django-coverage-plugin==3.2.2",
-  "django-stubs==6.1.2",
-  "mypy==2.4.1",
   "pytest-cov==7.1.0",
   "pytest-django==4.14.0",
   "pytest-env==1.8.8",
@@ -15,6 +13,10 @@ dev = [
   "pytest==9.2.0",
   "readable-log-formatter==0.1.4",
   "requests==2.34.2",
+]
+typecheck = [
+  "django-stubs==6.1.3",
+  "ty==1.3.0",
   "types-requests==2.33.0.20261030",
 ]
 
@@ -56,18 +58,6 @@ plugins = [
   'django_coverage_plugin',
 ]
 source = ["{{ project_name }}", "tests"]
-
-[tool.django-stubs]
-
-[tool.mypy]
-plugins = ["mypy_django_plugin.main"]
-
-[[tool.mypy.overrides]]
-ignore_missing_imports = true
-module = [
-  "readable_log_formatter",
-  "wsgi_basic_auth",
-]
 
 [tool.pytest.ini_options]
 addopts = [
@@ -122,6 +112,14 @@ banned-from = [
 datetime = "dt"
 typing = "t"
 
+[tool.ty.analysis]
+respect-type-ignore-comments = false
+
+[tool.ty.rules]
+all = "error"
+
 [tool.uv]
 add-bounds = "exact"
 exclude-newer = "7 days"
+# Remove on or after 2026-12-15, once both are past the 7-day window.
+exclude-newer-package = { django-stubs = "2026-12-06T00:00:00Z", ty = "2026-12-08T00:00:00Z" }

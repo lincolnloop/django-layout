@@ -247,7 +247,7 @@ LOGGING = {
 with contextlib.suppress(ModuleNotFoundError):
     import readable_log_formatter  # noqa: F401
 
-    LOGGING["formatters"]["default"] = {  # type: ignore[index]
+    LOGGING["formatters"]["default"] = {
         "()": "readable_log_formatter.ReadableFormatter",
     }
 

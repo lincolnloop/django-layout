@@ -31,7 +31,7 @@ It includes:
 - `alpine.js` (CSP-compatible build), `htmx`, and `tailwindcss` — no JS build step
 - `uv` for fast, deterministic dependency management
 - `goodconf` for structured & documented environment variable configuration
-- `ruff`, `mypy`, and `prettier` for linting, type-checking, and formatting
+- `ruff`, `ty`, and `prettier` for linting, type-checking, and formatting
 - `pytest`, `pytest-xdist`, `pytest-cov`, and `pytest-socket` for testing
 - `gunicorn` and `whitenoise` for production static file serving
 - `sentry-sdk` for error tracking and performance monitoring
