@@ -10,8 +10,8 @@ init:  ## Initialize the project
 		&& docker compose run --rm app python manage.py migrate \
     && docker compose stop \
 		&& git init && git add . \
-		&& command -v pre-commit || uv tool install pre-commit \
-		&& pre-commit install
+		&& command -v prek || uv tool install prek \
+		&& prek install
 
 .PHONY: run
 run:  ## Run the project
