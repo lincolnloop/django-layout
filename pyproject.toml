@@ -78,7 +78,7 @@ addopts = [
   "--strict-markers",
 ]
 markers = [
-  "gunicorn(env=None): Runs against a Gunicorn server, with optional extra env; needs collected static (production image)",
+  "gunicorn(env=None): Runs against a Gunicorn server, with optional extra env",
 ]
 
 [tool.pytest_env]
