@@ -22,6 +22,7 @@ dev = [
 dependencies = [
   "dj-database-url==3.1.2",
   "django-alive==2.0.0",
+  "django-stubs-ext==6.1.2",
   "django==6.1.4",
   "goodconf[yaml]==8.1.0",
   "gunicorn==27.0.1",
