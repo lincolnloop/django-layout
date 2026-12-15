@@ -3,15 +3,17 @@
 
 SHELL=/bin/bash -eu -o pipefail
 
+# --git-dir writes a .git/hooks shim; without it, git 2.54+ gets config-based
+# hooks that older git skips silently. https://prek.j178.dev/faq/
 .PHONY: init
 init:  ## Initialize the project
-	command -v uvx || curl -LsSf https://astral.sh/uv/install.sh | sh \
+	{ command -v uvx || curl -LsSf https://astral.sh/uv/install.sh | sh; } \
 		&& docker compose build \
 		&& docker compose run --rm app python manage.py migrate \
     && docker compose stop \
 		&& git init && git add . \
-		&& command -v prek || uv tool install prek \
-		&& prek install
+		&& { command -v prek || uv tool install prek; } \
+		&& prek install --git-dir .git
 
 .PHONY: run
 run:  ## Run the project
