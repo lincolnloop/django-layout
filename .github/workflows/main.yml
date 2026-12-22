@@ -15,6 +15,9 @@ env:
 jobs:
   test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Install uv
         uses: astral-sh/setup-uv@v10.4.2
@@ -54,7 +57,7 @@ jobs:
       - name: Run tests
         run: >-
           ${RUN} -e COVERAGE_FILE=reports/.coverage.$RANDOM prod
-          pytest --cov --cov-report= --junitxml=reports/junit.xml
+          pytest --cov --cov-report=
 
       - name: Check missing migrations
         run: >-
@@ -72,26 +75,17 @@ jobs:
         run: curl -I --retry 10 --retry-all-errors --fail localhost:8000/
 
       - name: Generate coverage report
+        if: ${{ !cancelled() }}
         run: >-
           ${RUN} prod bash -c
           "coverage combine reports/ && coverage xml -o reports/coverage.xml"
 
-      - name: Upload coverage reports to Codecov
-        # Publish coverage on success, fail, but not cancel.
-        if: success() || failure()
+      - name: Upload coverage to Codecov
+        if: ${{ !cancelled() }}
         uses: codecov/codecov-action@v7.1.1
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: ${{ github.repository }}
-
-      - name: Upload test results to Codecov
-        # Upload JUnit test reports for test analytics
-        if: success() || failure()
-        uses: codecov/codecov-action@v7.1.1
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          slug: ${{ github.repository }}
-          report_type: test_results
+          url: ${{ vars.PRIVATE_CODECOV_URL }}
+          use_oidc: true
 
       - name: Dump Docker logs
         run: |
